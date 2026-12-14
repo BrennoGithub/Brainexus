@@ -14,7 +14,6 @@
     overflow: hidden;
 }
 
-/* GIF borrado */
 .cursos-container::before {
     content: "";
 
@@ -35,7 +34,6 @@
     z-index: 1;
 }
 
-/* Camada para suavizar o GIF */
 .cursos-container::after {
     content: "";
 
