@@ -1,0 +1,54 @@
+
+<section class="cursos-container">
+
+    <header class="cursos-header">
+        <h1>Meus Cursos</h1>
+        <p>Continue aprendendo e acompanhe seu progresso!</p>
+    </header>
+
+    <div class="cursos-grid">
+
+        @for (curso of cursos; track curso.id) {
+
+            <article class="curso-card">
+
+                <img
+                    class="curso-imagem"
+                    [src]="curso.imagem"
+                    [alt]="curso.nome"
+                >
+
+                <div class="curso-info">
+
+                    <h2>{{ curso.nome }}</h2>
+
+                    <p>{{ curso.descricao }}</p>
+
+                    <div class="progresso-info">
+                        <span>Seu progresso</span>
+                        <strong>{{ curso.progresso }}%</strong>
+                    </div>
+
+                    <div
+                        class="progresso-container"
+                        role="progressbar"
+                        [attr.aria-valuenow]="curso.progresso"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        [attr.aria-label]="'Progresso em ' + curso.nome"
+                    >
+                        <div
+                            class="progresso-barra"
+                            [style.width.%]="curso.progresso"
+                        ></div>
+                    </div>
+
+                </div>
+
+            </article>
+
+        }
+
+    </div>
+
+</section>
