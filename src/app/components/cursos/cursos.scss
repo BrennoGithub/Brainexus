@@ -1,31 +1,13 @@
-
 /* CONTAINER PRINCIPAL */
 
 .cursos-container {
     position: relative;
-    isolation: isolate;
-
     width: 100%;
     min-height: 100vh;
 
     padding: 45px 6%;
 
-    background: transparent;
-    overflow: hidden;
-}
-
-.cursos-container::before {
-    content: "";
-
-    position: absolute;
-    inset: -15px;
-
-    background-image: url('/images/background_cursos.gif');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    filter: blur(5px);
-    z-index: -2;
+    background-color: #f1f5f9;
 }
 
 .cursos-header,
@@ -80,13 +62,13 @@
 /* CARD */
 
 .curso-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
     background-color: white;
-
     border-radius: 12px;
     overflow: hidden;
-
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-
     transition: transform 0.3s, box-shadow 0.3s;
 }
 

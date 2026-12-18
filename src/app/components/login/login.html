@@ -1,3 +1,4 @@
+
 <div class="login-container">
 
     <h1>Iniciar Sessão</h1>
@@ -7,38 +8,58 @@
         <div class="campo">
             <label for="email">E-mail</label>
 
-            <input id="email" type="email" formControlName="email" placeholder="Digite seu e-mail">
+            <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Digite seu e-mail"
+            >
 
             @if (login.controls.email.touched && login.controls.email.hasError('required')) {
-            <p class="erro">O e-mail é obrigatório.</p>
+                <p class="erro">O e-mail é obrigatório.</p>
             }
 
             @if (login.controls.email.touched && login.controls.email.hasError('email')) {
-            <p class="erro">Digite um e-mail válido.</p>
+                <p class="erro">Digite um e-mail válido.</p>
             }
         </div>
 
         <div class="campo">
             <label for="senha">Senha</label>
 
-            <input id="senha" type="password" formControlName="senha" placeholder="Digite sua senha">
+            <input
+                id="senha"
+                type="password"
+                formControlName="senha"
+                placeholder="Digite sua senha"
+            >
 
             @if (login.controls.senha.touched && login.controls.senha.hasError('required')) {
-            <p class="erro">A senha é obrigatória.</p>
+                <p class="erro">A senha é obrigatória.</p>
             }
 
             @if (login.controls.senha.touched && login.controls.senha.hasError('minlength')) {
-            <p class="erro">A senha deve ter pelo menos 6 caracteres.</p>
+                <p class="erro">A senha deve ter pelo menos 6 caracteres.</p>
             }
         </div>
 
-        <button type="submit">
-            Entrar
+        @if (erro) {
+            <p class="erro">{{ erro }}</p>
+        }
+
+        <button type="submit" [disabled]="carregando">
+            @if (carregando) {
+                Entrando...
+            } @else {
+                Entrar
+            }
         </button>
 
     </form>
+
     <p>
         Não possui uma conta?
         <a routerLink="/cadastro">Cadastre-se</a>
     </p>
+
 </div>

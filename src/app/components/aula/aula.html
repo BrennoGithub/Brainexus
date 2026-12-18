@@ -1,3 +1,168 @@
-<h1>Aula</h1>
+@if (aula && curso) {
 
-<p>aula está funcionando!</p>
+    @if (aula.bloqueada) {
+
+        <main class="aula-container">
+
+            <section class="mensagem-bloqueada">
+
+                <span class="icone-bloqueio">🔒</span>
+
+                <h1>Capítulo bloqueado</h1>
+
+                <p>
+                    Você precisa concluir os capítulos anteriores
+                    para acessar este conteúdo.
+                </p>
+
+                <a [routerLink]="['/cursos', curso.id]">
+                    Voltar para {{ curso.nome }}
+                </a>
+
+            </section>
+
+        </main>
+
+    } @else {
+
+        <main class="aula-container">
+
+            <div class="leitura-container">
+
+                <a
+                    [routerLink]="['/cursos', curso.id]"
+                    class="voltar"
+                >
+                    ← Voltar para {{ curso.nome }}
+                </a>
+
+                <header class="aula-header">
+
+                    <span class="curso-identificador">
+                        {{ curso.nome }}
+                    </span>
+
+                    <span class="capitulo-identificador">
+                        CAPÍTULO {{ capitulos.indexOf(aula) + 1 }}
+                    </span>
+
+                    <h1>{{ aula.titulo }}</h1>
+
+                    <p>{{ aula.descricao }}</p>
+
+                    @if (aula.concluida) {
+
+                        <span class="status-concluida">
+                            ✓ Capítulo concluído
+                        </span>
+
+                    } @else {
+
+                        <span class="status-andamento">
+                            ● Em andamento
+                        </span>
+
+                    }
+
+                </header>
+
+                <article class="conteudo-capitulo">
+
+                    @for (secao of aula.conteudo; track secao.subtitulo) {
+
+                        <section class="secao-capitulo">
+
+                            <h2>{{ secao.subtitulo }}</h2>
+
+                            @for (paragrafo of secao.paragrafos; track $index) {
+
+                                <p>{{ paragrafo }}</p>
+
+                            }
+
+                            @if (secao.exemplo) {
+
+                                <div class="exemplo-container">
+
+                                    <strong>Exemplo prático</strong>
+
+                                    <p>{{ secao.exemplo }}</p>
+
+                                </div>
+
+                            }
+
+                        </section>
+
+                    }
+
+                </article>
+
+                <footer class="aula-footer">
+
+                    @if (!aula.concluida) {
+
+                        <button
+                            class="btn-concluir"
+                            (click)="marcarComoConcluida()"
+                        >
+                            ✓ Marcar como concluído
+                        </button>
+
+                    } @else {
+
+                        <div class="mensagem-concluida">
+                            ✓ Você concluiu este capítulo!
+                        </div>
+
+                    }
+
+                    @if (proximaAula && !proximaAula.bloqueada) {
+
+                        <a
+                            [routerLink]="['/aula', proximaAula.id]"
+                            class="btn-proxima"
+                        >
+                            Próximo capítulo →
+                        </a>
+
+                    } @else {
+
+                        <a
+                            [routerLink]="['/cursos', curso.id]"
+                            class="btn-proxima"
+                        >
+                            Voltar para a matéria
+                        </a>
+
+                    }
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    }
+
+} @else {
+
+    <main class="aula-container">
+
+        <section class="mensagem-bloqueada">
+
+            <h1>Capítulo não encontrado</h1>
+
+            <p>
+                Não conseguimos localizar este conteúdo.
+            </p>
+
+            <a routerLink="/cursos">
+                Voltar para meus cursos
+            </a>
+
+        </section>
+
+    </main>
+
+}

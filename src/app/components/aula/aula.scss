@@ -1,0 +1,563 @@
+:host {
+    display: block;
+    width: 100%;
+    min-height: calc(100vh - 35px);
+}
+
+.aula-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 20px;
+    background-color: #f1f5f9;
+}
+
+.leitura-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* VOLTAR */
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+/* CABEÇALHO */
+
+.aula-header {
+    padding: 35px;
+    margin-bottom: 25px;
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.curso-identificador {
+    display: block;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.capitulo-identificador {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.aula-header h1 {
+    color: #172554;
+    font-size: 34px;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+.aula-header > p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.status-concluida,
+.status-andamento {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.status-concluida {
+    color: #15803d;
+    background-color: #dcfce7;
+}
+
+.status-andamento {
+    color: #1d4ed8;
+    background-color: #dbeafe;
+}
+
+/* CONTEÚDO */
+
+.conteudo-capitulo {
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.secao-capitulo {
+    margin-bottom: 35px;
+}
+
+.secao-capitulo:last-child {
+    margin-bottom: 0;
+}
+
+.secao-capitulo h2 {
+    color: #172554;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.secao-capitulo > p {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* EXEMPLOS */
+
+.exemplo-container {
+    padding: 20px 22px;
+    margin-top: 20px;
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+}
+
+.exemplo-container strong {
+    display: block;
+    color: #1d4ed8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.exemplo-container p {
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* RODAPÉ */
+
+.aula-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    padding: 25px 0;
+    margin-top: 15px;
+}
+
+.btn-concluir,
+.btn-proxima {
+    display: inline-block;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-concluir {
+    color: white;
+    background-color: #2563eb;
+}
+
+.btn-concluir:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-proxima {
+    color: white;
+    background-color: #172554;
+}
+
+.btn-proxima:hover {
+    background-color: #1e40af;
+}
+
+.mensagem-concluida {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* BLOQUEIO */
+
+.mensagem-bloqueada {
+    width: 100%;
+    max-width: 650px;
+    min-height: 60vh;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+    text-align: center;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.icone-bloqueio {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.mensagem-bloqueada h1 {
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.mensagem-bloqueada p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.mensagem-bloqueada a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .aula-container {
+        padding: 25px 15px;
+    }
+
+    .aula-header,
+    .conteudo-capitulo {
+        padding: 25px 20px;
+    }
+
+    .aula-header h1 {
+        font-size: 27px;
+    }
+
+    .secao-capitulo h2 {
+        font-size: 20px;
+    }
+
+    .secao-capitulo > p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .aula-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-concluir,
+    .btn-proxima {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+
+:host {
+    display: block;
+    width: 100%;
+    min-height: calc(100vh - 35px);
+}
+
+.aula-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 20px;
+    background-color: #f1f5f9;
+}
+
+.leitura-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* VOLTAR */
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 35px;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+/* CABEÇALHO */
+
+.aula-header {
+    padding: 35px;
+    margin-bottom: 25px;
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.curso-identificador {
+    display: block;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.capitulo-identificador {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.aula-header h1 {
+    color: #172554;
+    font-size: 34px;
+    font-weight: 750;
+    margin-bottom: 15px;
+}
+
+.aula-header > p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.status-concluida,
+.status-andamento {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+.status-concluida {
+    color: #15803d;
+    background-color: #dcfce7;
+}
+
+.status-andamento {
+    color: #1d4ed8;
+    background-color: #dbeafe;
+}
+
+/* CONTEÚDO */
+
+.conteudo-capitulo {
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.secao-capitulo {
+    margin-bottom: 35px;
+}
+
+.secao-capitulo:last-child {
+    margin-bottom: 0;
+}
+
+.secao-capitulo h2 {
+    color: #172554;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.secao-capitulo > p {
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* EXEMPLOS */
+
+.exemplo-container {
+    padding: 20px 22px;
+    margin-top: 20px;
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 6px;
+}
+
+.exemplo-container strong {
+    display: block;
+    color: #1d4ed8;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.exemplo-container p {
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* RODAPÉ */
+
+.aula-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+
+    padding: 25px 0;
+    margin-top: 15px;
+}
+
+.btn-concluir,
+.btn-proxima {
+    display: inline-block;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-concluir {
+    color: white;
+    background-color: #2563eb;
+}
+
+.btn-concluir:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-proxima {
+    color: white;
+    background-color: #172554;
+}
+
+.btn-proxima:hover {
+    background-color: #1e40af;
+}
+
+.mensagem-concluida {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* BLOQUEIO */
+
+.mensagem-bloqueada {
+    width: 100%;
+    max-width: 650px;
+    min-height: 60vh;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+    text-align: center;
+    background-color: white;
+    border-radius: 12px;
+}
+
+.icone-bloqueio {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.mensagem-bloqueada h1 {
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.mensagem-bloqueada p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.mensagem-bloqueada a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .aula-container {
+        padding: 25px 15px;
+    }
+
+    .aula-header,
+    .conteudo-capitulo {
+        padding: 25px 20px;
+    }
+
+    .aula-header h1 {
+        font-size: 27px;
+    }
+
+    .secao-capitulo h2 {
+        font-size: 20px;
+    }
+
+    .secao-capitulo > p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .aula-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-concluir,
+    .btn-proxima {
+        width: 100%;
+        text-align: center;
+    }
+
+}

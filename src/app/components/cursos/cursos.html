@@ -10,7 +10,10 @@
 
         @for (curso of cursos; track curso.id) {
 
-            <article class="curso-card">
+            <a
+                class="curso-card"
+                [routerLink]="['/cursos', curso.id]"
+            >
 
                 <img
                     class="curso-imagem"
@@ -26,26 +29,26 @@
 
                     <div class="progresso-info">
                         <span>Seu progresso</span>
-                        <strong>{{ curso.progresso }}%</strong>
+                        <strong>{{ calcularProgresso(curso.id) }}%</strong>
                     </div>
 
                     <div
                         class="progresso-container"
                         role="progressbar"
-                        [attr.aria-valuenow]="curso.progresso"
+                        [attr.aria-valuenow]="calcularProgresso(curso.id)"
                         aria-valuemin="0"
                         aria-valuemax="100"
                         [attr.aria-label]="'Progresso em ' + curso.nome"
                     >
                         <div
                             class="progresso-barra"
-                            [style.width.%]="curso.progresso"
+                            [style.width.%]="calcularProgresso(curso.id)"
                         ></div>
                     </div>
 
                 </div>
 
-            </article>
+            </a>
 
         }
 

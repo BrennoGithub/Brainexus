@@ -1,1 +1,147 @@
-<p>cursos-detalhes works!</p>
+@if (curso) {
+
+    <main class="detalhes-container">
+
+        <a routerLink="/cursos" class="voltar">
+            ← Voltar para meus cursos
+        </a>
+
+        <section class="curso-destaque">
+
+            <div class="curso-imagem-container">
+                <img [src]="curso.imagem" [alt]="curso.nome">
+            </div>
+
+            <div class="curso-conteudo">
+
+                <span class="curso-identificador">
+                    CURSO BRAINEXUS
+                </span>
+
+                <h1>{{ curso.nome }}</h1>
+
+                <p>{{ curso.descricao }}</p>
+
+                <div class="progresso-info">
+                    <span>Seu progresso</span>
+                    <strong>{{ progresso }}%</strong>
+                </div>
+
+                <div
+                    class="progresso-container"
+                    role="progressbar"
+                    [attr.aria-valuenow]="progresso"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                >
+                    <div
+                        class="progresso-barra"
+                        [style.width.%]="progresso"
+                    ></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="aulas-section">
+
+            <div class="aulas-header">
+                <h2>Conteúdo do curso</h2>
+
+                <p>
+                  Leia os capítulos e avance no seu aprendizado.
+                </p>
+            </div>
+
+            @if (aulas.length > 0) {
+
+                <div class="aulas-lista">
+
+                    @for (aula of aulas; track aula.id) {
+
+                        <article
+                            class="aula-card"
+                            [class.aula-bloqueada]="aula.bloqueada"
+                        >
+
+                            <div class="aula-numero">
+                                {{ aula.id }}
+                            </div>
+
+                            <div class="aula-informacoes">
+
+                                <h3>{{ aula.titulo }}</h3>
+
+                                <p>{{ aula.descricao }}</p>
+                            </div>
+
+                            <div class="aula-status">
+
+                                @if (aula.concluida) {
+
+                                    <span class="status-concluida">
+                                        ✓ Concluída
+                                    </span>
+
+                                } @else if (aula.bloqueada) {
+
+                                    <span class="status-bloqueada">
+                                        🔒 Bloqueada
+                                    </span>
+
+                                } @else {
+
+                                    <a
+                                        [routerLink]="['/aula', aula.id]"
+                                        class="btn-acessar-aula"
+                                    >
+                                        Acessar aula
+                                    </a>
+
+                                }
+
+                            </div>
+
+                        </article>
+
+                    }
+
+                </div>
+
+            } @else {
+
+                <div class="aulas-vazio">
+
+                    <span class="icone-aulas">📚</span>
+
+                    <h3>Conteúdo em preparação</h3>
+
+                    <p>
+                        As aulas desta matéria serão disponibilizadas
+                        nesta seção.
+                    </p>
+
+                </div>
+
+            }
+
+        </section>
+
+    </main>
+
+} @else {
+
+    <main class="curso-nao-encontrado">
+
+        <h1>Curso não encontrado</h1>
+
+        <p>Não conseguimos localizar essa matéria.</p>
+
+        <a routerLink="/cursos">
+            Voltar para meus cursos
+        </a>
+
+    </main>
+
+}

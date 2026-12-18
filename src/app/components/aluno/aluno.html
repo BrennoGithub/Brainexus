@@ -1,2 +1,122 @@
-<h1>Portal do Aluno</h1>
-<p>aluno works!</p>
+<main class="portal-container">
+
+  <header class="portal-header">
+    <div>
+      <span class="portal-identificador">BRAINEXUS / ÁREA DO ALUNO</span>
+      <h1>Olá, {{ nome }}!</h1>
+      <p>Continue sua jornada de aprendizado e conquiste novos conhecimentos.</p>
+    </div>
+
+    <a routerLink="/cursos" class="btn-explorar">
+      Explorar cursos
+    </a>
+  </header>
+
+  <section class="perfil-card">
+
+    <div class="perfil-avatar">
+      {{ nome.charAt(0).toUpperCase() }}
+    </div>
+
+    <div class="perfil-info">
+      <span>SEU PERFIL</span>
+      <h2>{{ nome }}</h2>
+      <p>{{ email }}</p>
+    </div>
+
+    <button class="btn-editar" (click)="editarPerfil()">
+      Editar perfil
+    </button>
+
+    <button class="btn-sair" (click)="sair()">
+      Sair da conta
+    </button>
+
+  </section>
+
+  <section class="estatisticas">
+
+    <article class="estatistica-card">
+      <span class="estatistica-icone">📚</span>
+      <div>
+        <h3>{{ cursos.length }}</h3>
+        <p>Cursos disponíveis</p>
+      </div>
+    </article>
+
+    <article class="estatistica-card">
+      <span class="estatistica-icone">📖</span>
+      <div>
+        <h3>{{ totalCapitulosConcluidos }}</h3>
+        <p>Capítulos concluídos</p>
+      </div>
+    </article>
+
+    <article class="estatistica-card">
+      <span class="estatistica-icone">📈</span>
+      <div>
+        <h3>{{ progressoGeral }}%</h3>
+        <p>Progresso geral</p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="andamento-section">
+
+    <div class="section-header">
+      <div>
+        <span class="section-identificador">SUA EVOLUÇÃO</span>
+        <h2>Cursos em andamento</h2>
+        <p>Acompanhe os cursos que você já começou.</p>
+      </div>
+    </div>
+
+    @if (cursosEmAndamento.length > 0) {
+
+    <div class="cursos-lista">
+
+      @for (curso of cursosEmAndamento; track curso.id) {
+
+      <a class="curso-andamento" [routerLink]="['/cursos', curso.id]">
+
+        <img [src]="curso.imagem" [alt]="curso.nome">
+
+        <div class="curso-andamento-info">
+
+          <h3>{{ curso.nome }}</h3>
+          <p>{{ curso.descricao }}</p>
+
+          <div class="curso-progresso-info">
+            <span>Progresso</span>
+            <strong>{{ calcularProgresso(curso.id) }}%</strong>
+          </div>
+
+          <div class="progresso-barra-container">
+            <div class="progresso-barra" [style.width.%]="calcularProgresso(curso.id)"></div>
+          </div>
+
+        </div>
+
+        <span class="curso-seta">→</span>
+
+      </a>
+
+      }
+
+    </div>
+
+    } @else {
+
+    <div class="estado-vazio">
+      <span>📚</span>
+      <h3>Nenhum curso em andamento</h3>
+      <p>Explore nossos cursos e comece sua jornada de aprendizado!</p>
+      <a routerLink="/cursos">Ver cursos disponíveis</a>
+    </div>
+
+    }
+
+  </section>
+
+</main>
