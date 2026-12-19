@@ -1,4 +1,4 @@
-
+import cursosRoutes from './routes/cursos.routes.js';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -28,6 +28,7 @@ app.get('/', (req, res) => {
 
 // AUTENTICAÇÃO
 app.use('/api/auth', authRoutes);
+app.use('/api/cursos', cursosRoutes);
 
 
 // VERIFICAR USUÁRIO LOGADO

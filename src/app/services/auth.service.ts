@@ -1,13 +1,19 @@
 
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 export interface Usuario {
+  id_usuario: number;
   nome: string;
   email: string;
+  tipo: string;
 }
 
-interface UsuarioArmazenado extends Usuario {
-  senhaHash: string;
+interface RespostaLogin {
+  mensagem: string;
+  token: string;
+  usuario: Usuario;
 }
 
 @Injectable({
@@ -15,151 +21,118 @@ interface UsuarioArmazenado extends Usuario {
 })
 export class AuthService {
 
-  private chaveUsuarios = 'brainexus_usuarios';
+  private http = inject(HttpClient);
+
+  private apiUrl = 'http://localhost:3000/api/auth';
+
+  private chaveToken = 'brainexus_token';
   private chaveSessao = 'brainexus_usuario_logado';
 
-  private obterUsuarios(): UsuarioArmazenado[] {
-    const dados = localStorage.getItem(this.chaveUsuarios);
-    return dados ? JSON.parse(dados) : [];
-  }
-
-  private salvarUsuarios(usuarios: UsuarioArmazenado[]): void {
-    localStorage.setItem(
-      this.chaveUsuarios,
-      JSON.stringify(usuarios)
-    );
-  }
-
-  private async gerarHash(senha: string): Promise<string> {
-    const dados = new TextEncoder().encode(senha);
-    const resultado = await crypto.subtle.digest('SHA-256', dados);
-
-    return Array.from(new Uint8Array(resultado))
-      .map(byte => byte.toString(16).padStart(2, '0'))
-      .join('');
-  }
-
+  // CADASTRAR USUÁRIO
   async cadastrar(
     nome: string,
     email: string,
     senha: string
   ): Promise<boolean> {
 
-    const usuarios = this.obterUsuarios();
-    const emailNormalizado = email.trim().toLowerCase();
+    try {
+      await firstValueFrom(
+        this.http.post(`${this.apiUrl}/register`, {
+          nome: nome.trim(),
+          email: email.trim().toLowerCase(),
+          senha
+        })
+      );
 
-    const existente = usuarios.find(
-      usuario => usuario.email === emailNormalizado
-    );
+      return true;
 
-    if (existente) {
-      return false;
+    } catch (error: any) {
+
+      if (error.status === 409 || error.status === 400) {
+        return false;
+      }
+
+      throw error;
     }
-
-    const novoUsuario: UsuarioArmazenado = {
-      nome: nome.trim(),
-      email: emailNormalizado,
-      senhaHash: await this.gerarHash(senha)
-    };
-
-    usuarios.push(novoUsuario);
-    this.salvarUsuarios(usuarios);
-
-    return true;
   }
 
+  // REALIZAR LOGIN
   async login(
     email: string,
     senha: string
   ): Promise<boolean> {
 
-    const usuarios = this.obterUsuarios();
+    try {
 
-    const emailNormalizado = email.trim().toLowerCase();
-    const senhaHash = await this.gerarHash(senha);
+      const resposta = await firstValueFrom(
+        this.http.post<RespostaLogin>(
+          `${this.apiUrl}/login`,
+          {
+            email: email.trim().toLowerCase(),
+            senha
+          }
+        )
+      );
 
-    const usuario = usuarios.find(
-      item =>
-        item.email === emailNormalizado &&
-        item.senhaHash === senhaHash
-    );
+      // Armazenar token JWT
+      localStorage.setItem(
+        this.chaveToken,
+        resposta.token
+      );
 
-    if (!usuario) {
-      return false;
+      // Armazenar dados do usuário
+      localStorage.setItem(
+        this.chaveSessao,
+        JSON.stringify(resposta.usuario)
+      );
+
+      return true;
+
+    } catch (error: any) {
+
+      if ([400, 401, 404].includes(error.status)) {
+        return false;
+      }
+
+      throw error;
     }
-
-    const sessao: Usuario = {
-      nome: usuario.nome,
-      email: usuario.email
-    };
-
-    localStorage.setItem(
-      this.chaveSessao,
-      JSON.stringify(sessao)
-    );
-
-    return true;
   }
 
+  // OBTER TOKEN
+  obterToken(): string | null {
+    return localStorage.getItem(this.chaveToken);
+  }
+
+  // OBTER USUÁRIO LOGADO
   obterUsuario(): Usuario | null {
     const dados = localStorage.getItem(this.chaveSessao);
+
     return dados ? JSON.parse(dados) : null;
   }
 
+  // VERIFICAR AUTENTICAÇÃO
   estaAutenticado(): boolean {
-    return this.obterUsuario() !== null;
+    return this.obterToken() !== null;
   }
 
+  // ATUALIZAR PERFIL
+  // Será conectado ao backend na próxima etapa.
   atualizarPerfil(nome: string, email: string): boolean {
-
-    const usuarioAtual = this.obterUsuario();
-
-    if (!usuarioAtual) {
-      return false;
-    }
-
-    const usuarios = this.obterUsuarios();
-
-    const nomeNormalizado = nome.trim();
-    const emailNormalizado = email.trim().toLowerCase();
-
-    const emailExistente = usuarios.find(
-      usuario =>
-        usuario.email === emailNormalizado &&
-        usuario.email !== usuarioAtual.email
-    );
-
-    if (emailExistente) {
-      return false;
-    }
-
-    const indiceUsuario = usuarios.findIndex(
-      usuario => usuario.email === usuarioAtual.email
-    );
-
-    if (indiceUsuario === -1) {
-      return false;
-    }
-
-    usuarios[indiceUsuario].nome = nomeNormalizado;
-    usuarios[indiceUsuario].email = emailNormalizado;
-
-    this.salvarUsuarios(usuarios);
-
-    const novaSessao: Usuario = {
-      nome: nomeNormalizado,
-      email: emailNormalizado
-    };
-
-    localStorage.setItem(
-      this.chaveSessao,
-      JSON.stringify(novaSessao)
-    );
-
-    return true;
+    return false;
   }
 
+  // ALTERAR SENHA
+  // Será conectado ao backend na próxima etapa.
+  async alterarSenha(
+    senhaAtual: string,
+    novaSenha: string
+  ): Promise<boolean> {
+    return false;
+  }
+
+  // ENCERRAR SESSÃO
   logout(): void {
+    localStorage.removeItem(this.chaveToken);
     localStorage.removeItem(this.chaveSessao);
   }
 }

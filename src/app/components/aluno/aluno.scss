@@ -1,3 +1,4 @@
+
 :host {
     display: block;
     min-height: 100vh;
@@ -39,7 +40,8 @@
 }
 
 .btn-explorar,
-.btn-editar {
+.btn-editar,
+.btn-salvar {
     background: #1e40af;
     color: white;
     padding: 12px 20px;
@@ -54,12 +56,19 @@
         background: #1d4ed8;
         transform: translateY(-2px);
     }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
 }
 
 .perfil-card {
     display: flex;
     align-items: center;
     gap: 22px;
+    flex-wrap: wrap;
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
@@ -149,6 +158,126 @@
         margin: 0;
     }
 }
+
+/* Formulário de edição do perfil */
+
+.edicao-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 35px;
+    animation: aparecer 0.25s ease;
+}
+
+.edicao-header {
+    margin-bottom: 25px;
+
+    h2 {
+        color: #172554;
+        font-size: 1.5rem;
+        margin: 8px 0;
+    }
+
+    p {
+        color: #64748b;
+        margin: 0;
+    }
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+
+    label {
+        color: #334155;
+        font-weight: 650;
+        font-size: 0.9rem;
+    }
+
+    input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        outline: none;
+        color: #172554;
+        font-size: 0.95rem;
+        transition: 0.2s;
+
+        &:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+    }
+
+    small {
+        color: #dc3545;
+        font-size: 0.8rem;
+    }
+}
+
+.edicao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-cancelar {
+    padding: 12px 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    color: #475569;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+        background: #f1f5f9;
+    }
+}
+
+.btn-sair {
+    padding: 10px 20px;
+    border: 1px solid #dc3545;
+    border-radius: 8px;
+    background: transparent;
+    color: #dc3545;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        background: #dc3545;
+        color: white;
+    }
+}
+
+.mensagem-sucesso,
+.mensagem-erro {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.mensagem-sucesso {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.mensagem-erro {
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+/* Cursos */
 
 .cursos-lista {
     display: flex;
@@ -257,6 +386,18 @@
     }
 }
 
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (max-width: 700px) {
     .portal-container {
         padding-top: 35px;
@@ -272,11 +413,15 @@
     }
 
     .perfil-card {
-        flex-wrap: wrap;
         padding: 20px;
     }
 
-    .btn-editar {
+    .perfil-info {
+        min-width: 0;
+    }
+
+    .btn-editar,
+    .btn-sair {
         width: 100%;
     }
 
@@ -309,20 +454,40 @@
     .curso-seta {
         display: none;
     }
+
+    .edicao-card {
+        padding: 20px;
+    }
+
+    .edicao-acoes {
+        flex-direction: column-reverse;
+
+        button {
+            width: 100%;
+        }
+    }
 }
 
-.btn-sair {
-    padding: 10px 20px;
-    border: 1px solid #dc3545;
-    border-radius: 8px;
-    background: transparent;
-    color: #dc3545;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
 
-    &:hover {
-        background: #dc3545;
-        color: white;
-    }
+/* Separação entre perfil e segurança */
+
+.divisor-edicao {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 35px 0;
+}
+
+/* Formulário de senha */
+
+#senhaAtual,
+#novaSenha,
+#confirmarSenha {
+    letter-spacing: 0.3px;
+}
+
+#senhaAtual:focus,
+#novaSenha:focus,
+#confirmarSenha:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }

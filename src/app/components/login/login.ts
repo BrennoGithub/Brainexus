@@ -1,32 +1,37 @@
 
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
 import { AuthService } from '../../services/auth.service';
+import { AulasService } from '../../services/aulas.service';
 
 @Component({
   selector: 'app-login',
   imports: [RouterLink, ReactiveFormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.scss',
+  styleUrl: './login.scss'
 })
 export class Login {
 
-  private formBuilder = inject(FormBuilder);
-  private authService = inject(AuthService);
+  private fb = inject(FormBuilder);
   private router = inject(Router);
+  private authService = inject(AuthService);
+  private aulasService = inject(AulasService);
 
   erro = '';
   carregando = false;
 
-  login = this.formBuilder.group({
+  login = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
-    senha: ['', [Validators.required, Validators.minLength(6)]]
+    senha: ['', [Validators.required]]
   });
 
-  async onSubmit() {
-
-    this.erro = '';
+  async onSubmit(): Promise<void> {
 
     if (this.login.invalid) {
       this.login.markAllAsTouched();
@@ -34,24 +39,31 @@ export class Login {
     }
 
     this.carregando = true;
-
-    const { email, senha } = this.login.getRawValue();
+    this.erro = '';
 
     try {
-      const autenticado = await this.authService.login(
-        email!,
-        senha!
-      );
 
-      if (!autenticado) {
+      const email = this.login.value.email ?? '';
+      const senha = this.login.value.senha ?? '';
+
+      const sucesso = await this.authService.login(email, senha);
+
+      if (!sucesso) {
         this.erro = 'E-mail ou senha incorretos.';
         return;
       }
 
+      // Atualiza o progresso do aluno autenticado.
+      this.aulasService.recarregarProgresso();
+
+      // Redireciona para o portal.
       await this.router.navigate(['/aluno']);
 
-    } catch {
-      this.erro = 'Ocorreu um erro ao realizar o login.';
+    } catch (error) {
+
+      console.error('Erro ao realizar login:', error);
+      this.erro = 'Ocorreu um erro ao tentar entrar. Tente novamente.';
+
     } finally {
       this.carregando = false;
     }

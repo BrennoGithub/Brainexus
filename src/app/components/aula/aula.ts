@@ -16,18 +16,35 @@ export class Aula {
   private aulasService = inject(AulasService);
   private cursosService = inject(CursosService);
 
-  id = Number(this.route.snapshot.paramMap.get('id'));
+  id = 0;
 
-  aula: AulaItem | undefined =
-    this.aulasService.buscarPorId(this.id);
+  aula: AulaItem | undefined;
+  curso: any;
+  capitulos: AulaItem[] = [];
 
-  curso = this.aula
-    ? this.cursosService.buscarPorId(this.aula.cursoId)
-    : undefined;
+  constructor() {
+    this.route.paramMap.subscribe(params => {
 
-  capitulos: AulaItem[] = this.curso
-    ? this.aulasService.listarPorCurso(this.curso.id)
-    : [];
+      this.id = Number(params.get('id'));
+
+      this.carregarAula();
+
+    });
+  }
+
+  carregarAula(): void {
+
+    this.aula = this.aulasService.buscarPorId(this.id);
+
+    this.curso = this.aula
+      ? this.cursosService.buscarPorId(this.aula.cursoId)
+      : undefined;
+
+    this.capitulos = this.curso
+      ? this.aulasService.listarPorCurso(this.curso.id)
+      : [];
+
+  }
 
   get proximaAula(): AulaItem | undefined {
 
@@ -35,7 +52,9 @@ export class Aula {
       capitulo => capitulo.id === this.id
     );
 
-    return this.capitulos[indiceAtual + 1];
+    return indiceAtual >= 0
+      ? this.capitulos[indiceAtual + 1]
+      : undefined;
 
   }
 
@@ -43,7 +62,7 @@ export class Aula {
 
     this.aulasService.concluir(this.id);
 
-    this.aula = this.aulasService.buscarPorId(this.id);
+    this.carregarAula();
 
   }
 

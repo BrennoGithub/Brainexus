@@ -24,8 +24,8 @@
       <p>{{ email }}</p>
     </div>
 
-    <button class="btn-editar" (click)="editarPerfil()">
-      Editar perfil
+    <button class="btn-editar" (click)="alternarEdicao()">
+      {{ editando ? 'Fechar edição' : 'Editar perfil' }}
     </button>
 
     <button class="btn-sair" (click)="sair()">
@@ -33,6 +33,127 @@
     </button>
 
   </section>
+
+  @if (editando) {
+  <section class="edicao-card">
+
+    <div class="edicao-header">
+      <span class="section-identificador">CONFIGURAÇÕES DA CONTA</span>
+      <h2>Editar perfil</h2>
+      <p>Atualize suas informações pessoais.</p>
+    </div>
+
+    @if (mensagem) {
+    <div class="mensagem-sucesso">
+      {{ mensagem }}
+    </div>
+    }
+
+    @if (erro) {
+    <div class="mensagem-erro">
+      {{ erro }}
+    </div>
+    }
+
+    <form [formGroup]="perfilForm" (ngSubmit)="salvarPerfil()">
+
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input id="nome" type="text" formControlName="nome" placeholder="Digite seu nome">
+
+        @if (perfilForm.controls.nome.touched && perfilForm.controls.nome.invalid) {
+        <small>O nome deve ter pelo menos 3 caracteres.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" formControlName="email" placeholder="Digite seu e-mail">
+
+        @if (perfilForm.controls.email.touched && perfilForm.controls.email.invalid) {
+        <small>Digite um endereço de e-mail válido.</small>
+        }
+      </div>
+
+      <div class="edicao-acoes">
+        <button type="button" class="btn-cancelar" (click)="cancelarEdicao()">
+          Cancelar
+        </button>
+
+        <button type="submit" class="btn-salvar" [disabled]="perfilForm.invalid">
+          Salvar alterações
+        </button>
+      </div>
+
+    </form>
+
+    <div class="divisor-edicao"></div>
+
+    <div class="edicao-header">
+      <span class="section-identificador">SEGURANÇA</span>
+      <h2>Alterar senha</h2>
+      <p>Para proteger sua conta, informe sua senha atual antes de definir uma nova.</p>
+    </div>
+
+    @if (mensagemSenha) {
+    <div class="mensagem-sucesso">
+      {{ mensagemSenha }}
+    </div>
+    }
+
+    @if (erroSenha) {
+    <div class="mensagem-erro">
+      {{ erroSenha }}
+    </div>
+    }
+
+    <form [formGroup]="senhaForm" (ngSubmit)="salvarSenha()">
+
+      <div class="campo">
+        <label for="senhaAtual">Senha atual</label>
+        <input id="senhaAtual" type="password" formControlName="senhaAtual" placeholder="Digite sua senha atual"
+          autocomplete="current-password">
+
+        @if (senhaForm.controls.senhaAtual.touched && senhaForm.controls.senhaAtual.invalid) {
+        <small>Informe sua senha atual.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="novaSenha">Nova senha</label>
+        <input id="novaSenha" type="password" formControlName="novaSenha" placeholder="Digite sua nova senha"
+          autocomplete="new-password">
+
+        @if (senhaForm.controls.novaSenha.touched && senhaForm.controls.novaSenha.errors?.['required']) {
+        <small>Informe uma nova senha.</small>
+        }
+
+        @if (senhaForm.controls.novaSenha.touched && senhaForm.controls.novaSenha.errors?.['minlength']) {
+        <small>A nova senha deve ter pelo menos 8 caracteres.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="confirmarSenha">Confirmar nova senha</label>
+        <input id="confirmarSenha" type="password" formControlName="confirmarSenha"
+          placeholder="Digite novamente sua nova senha" autocomplete="new-password">
+
+        @if (senhaForm.controls.confirmarSenha.touched && senhaForm.controls.confirmarSenha.invalid) {
+        <small>Confirme sua nova senha.</small>
+        }
+      </div>
+
+      <div class="edicao-acoes">
+        <button type="submit" class="btn-salvar" [disabled]="senhaForm.invalid">
+          Alterar senha
+        </button>
+      </div>
+
+    </form>
+
+
+  </section>
+  }
 
   <section class="estatisticas">
 
